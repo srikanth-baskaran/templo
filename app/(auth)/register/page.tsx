@@ -10,11 +10,11 @@ export default function RegisterPage() {
       <div className="w-full max-w-sm space-y-6">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-orange-600">Templo</h1>
-          <p className="mt-2 text-sm text-zinc-600">
+          <p className="mt-2 text-sm text-stone-600">
             Create your account
           </p>
         </div>
-        <p className="text-center text-xs text-zinc-400">
+        <p className="text-center text-xs text-stone-400">
           Registration UI coming soon.
         </p>
       </div>

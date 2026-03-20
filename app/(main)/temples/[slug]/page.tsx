@@ -32,14 +32,14 @@ export default async function TempleProfilePage({ params }: Props) {
       <div className="mx-auto max-w-3xl">
         <h1 className="text-2xl font-bold sm:text-3xl">{temple.name}</h1>
         <p className="mt-1 text-sm text-orange-600">{temple.deity}</p>
-        <p className="mt-1 text-xs text-zinc-400">
+        <p className="mt-1 text-xs text-stone-400">
           {temple.address} &middot; {temple.district}, {temple.state}
         </p>
 
         <div className="mt-6 space-y-6">
           <section>
             <h2 className="text-lg font-semibold">About</h2>
-            <p className="mt-2 text-sm text-zinc-700 leading-relaxed">
+            <p className="mt-2 text-sm text-stone-700 leading-relaxed">
               {temple.description}
             </p>
           </section>
@@ -47,7 +47,7 @@ export default async function TempleProfilePage({ params }: Props) {
           {temple.history && (
             <section>
               <h2 className="text-lg font-semibold">History</h2>
-              <p className="mt-2 text-sm text-zinc-700 leading-relaxed">
+              <p className="mt-2 text-sm text-stone-700 leading-relaxed">
                 {temple.history}
               </p>
             </section>
@@ -56,7 +56,7 @@ export default async function TempleProfilePage({ params }: Props) {
           {temple.poojaTimings && (
             <section>
               <h2 className="text-lg font-semibold">Pooja Timings</h2>
-              <p className="mt-2 text-sm text-zinc-700">{temple.poojaTimings}</p>
+              <p className="mt-2 text-sm text-stone-700">{temple.poojaTimings}</p>
             </section>
           )}
 
@@ -68,7 +68,7 @@ export default async function TempleProfilePage({ params }: Props) {
                   <li key={festival.id} className="text-sm">
                     <span className="font-medium">{festival.name}</span>
                     {festival.description && (
-                      <span className="text-zinc-600">
+                      <span className="text-stone-600">
                         {" "}
                         — {festival.description}
                       </span>
@@ -82,7 +82,7 @@ export default async function TempleProfilePage({ params }: Props) {
           {(temple.contactPhone || temple.contactEmail) && (
             <section>
               <h2 className="text-lg font-semibold">Contact</h2>
-              <div className="mt-2 text-sm text-zinc-700 space-y-1">
+              <div className="mt-2 text-sm text-stone-700 space-y-1">
                 {temple.contactPhone && <p>Phone: {temple.contactPhone}</p>}
                 {temple.contactEmail && <p>Email: {temple.contactEmail}</p>}
               </div>

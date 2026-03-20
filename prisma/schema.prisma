@@ -28,8 +28,6 @@ model Temple {
   updatedAt    DateTime @updatedAt
 
   festivals     Festival[]
-  donations     Donation[]
-  bookings      Booking[]
   familyTemples FamilyTemple[]
 }
 
@@ -47,8 +45,6 @@ model User {
   createdAt  DateTime @default(now())
 
   families  FamilyMember[]
-  donations Donation[]
-  bookings  Booking[]
 }
 
 model Family {
@@ -95,32 +91,3 @@ model Festival {
   temple      Temple    @relation(fields: [templeId], references: [id])
 }
 
-model Donation {
-  id          String   @id @default(cuid())
-  templeId    String
-  userId      String?
-  amount      Float
-  currency    String   @default("INR")
-  purpose     String?
-  message     String?
-  isAnonymous Boolean  @default(false)
-  status      String   @default("pending")
-  createdAt   DateTime @default(now())
-  temple      Temple   @relation(fields: [templeId], references: [id])
-  user        User?    @relation(fields: [userId], references: [id])
-}
-
-model Booking {
-  id          String   @id @default(cuid())
-  templeId    String
-  userId      String
-  ritualType  String
-  scheduledAt DateTime
-  isRemote    Boolean  @default(false)
-  status      String   @default("pending")
-  notes       String?
-  amount      Float?
-  createdAt   DateTime @default(now())
-  temple      Temple   @relation(fields: [templeId], references: [id])
-  user        User     @relation(fields: [userId], references: [id])
-}

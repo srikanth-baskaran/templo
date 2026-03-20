@@ -17,12 +17,12 @@ export default async function TemplesPage() {
     <div className="px-4 py-8">
       <div className="mx-auto max-w-5xl">
         <h1 className="text-2xl font-bold sm:text-3xl">Discover Temples</h1>
-        <p className="mt-2 text-sm text-zinc-600">
+        <p className="mt-2 text-sm text-stone-600">
           Browse temples across Tamil Nadu by name, deity, or district.
         </p>
 
         {temples.length === 0 ? (
-          <p className="mt-8 text-center text-zinc-500">
+          <p className="mt-8 text-center text-stone-500">
             No temples found. Run the seed script to populate data.
           </p>
         ) : (
@@ -34,8 +34,8 @@ export default async function TemplesPage() {
                 className="rounded-lg border p-4 hover:border-orange-300 hover:shadow-sm transition-all"
               >
                 <h2 className="font-semibold">{temple.name}</h2>
-                <p className="mt-1 text-sm text-zinc-600">{temple.deity}</p>
-                <p className="mt-1 text-xs text-zinc-400">
+                <p className="mt-1 text-sm text-stone-600">{temple.deity}</p>
+                <p className="mt-1 text-xs text-stone-400">
                   {temple.district}, {temple.state}
                 </p>
               </Link>
