@@ -42,6 +42,29 @@ Always read the relevant doc before working on that area:
 
 ---
 
+## Testing Requirements
+
+1. **No feature is complete without tests** — at least 80% of core and important functionalities must have passing tests before a feature can be marked as done
+2. **Test directory:** `__tests__/` at project root, mirroring the app structure (e.g., `__tests__/api/temples/route.test.ts`)
+3. **Test stack:** Vitest + React Testing Library
+4. **What must be tested:**
+   - All API endpoints (happy path + error cases)
+   - All database operations (CRUD + edge cases)
+   - Key UI components (rendering + interactions)
+   - Auth-protected routes (authenticated vs unauthenticated)
+5. **Run tests after every feature** — do not declare work complete until tests pass
+
+---
+
+## Documentation & Integration Rules
+
+1. **Always refer to the latest official documentation** for all packages before writing integration code
+2. **Check the installed package version** (`npm ls <package>`) and read docs for that specific version — do not assume APIs from older or newer versions
+3. **When a library's API has changed**, adapt to the current API rather than forcing outdated patterns
+4. **If you are unsure about an API**, check the package's type definitions (`node_modules/<package>/index.d.ts`) as the source of truth
+
+---
+
 ## Developer Preferences
 
 - Be direct — flag bad patterns immediately

@@ -1,13 +1,126 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
-  provider = "prisma-client"
-  output   = "../app/generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+model Temple {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  name         String
+  deity        String
+  description  String   @db.Text
+  history      String?  @db.Text
+  address      String
+  district     String
+  state        String   @default("Tamil Nadu")
+  pincode      String?
+  latitude     Float?
+  longitude    Float?
+  poojaTimings String?  @db.Text
+  contactPhone String?
+  contactEmail String?
+  imageUrl     String?
+  isVerified   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  festivals     Festival[]
+  donations     Donation[]
+  bookings      Booking[]
+  familyTemples FamilyTemple[]
+}
+
+model User {
+  id         String   @id @default(cuid())
+  supabaseId String   @unique
+  name       String
+  email      String   @unique
+  nativePlace String?
+  district   String?
+  state      String?
+  isNRI      Boolean  @default(false)
+  country    String?
+  avatarUrl  String?
+  createdAt  DateTime @default(now())
+
+  families  FamilyMember[]
+  donations Donation[]
+  bookings  Booking[]
+}
+
+model Family {
+  id            String   @id @default(cuid())
+  familyName    String
+  nativeVillage String?
+  district      String?
+  createdAt     DateTime @default(now())
+
+  members FamilyMember[]
+  temples FamilyTemple[]
+}
+
+model FamilyMember {
+  id       String @id @default(cuid())
+  familyId String
+  userId   String
+  role     String @default("member")
+  family   Family @relation(fields: [familyId], references: [id])
+  user     User   @relation(fields: [userId], references: [id])
+
+  @@unique([familyId, userId])
+}
+
+model FamilyTemple {
+  id          String  @id @default(cuid())
+  familyId    String
+  templeId    String
+  isKulaDeivam Boolean @default(true)
+  family      Family  @relation(fields: [familyId], references: [id])
+  temple      Temple  @relation(fields: [templeId], references: [id])
+
+  @@unique([familyId, templeId])
+}
+
+model Festival {
+  id          String    @id @default(cuid())
+  templeId    String
+  name        String
+  description String?   @db.Text
+  startDate   DateTime
+  endDate     DateTime?
+  isRecurring Boolean   @default(true)
+  temple      Temple    @relation(fields: [templeId], references: [id])
+}
+
+model Donation {
+  id          String   @id @default(cuid())
+  templeId    String
+  userId      String?
+  amount      Float
+  currency    String   @default("INR")
+  purpose     String?
+  message     String?
+  isAnonymous Boolean  @default(false)
+  status      String   @default("pending")
+  createdAt   DateTime @default(now())
+  temple      Temple   @relation(fields: [templeId], references: [id])
+  user        User?    @relation(fields: [userId], references: [id])
+}
+
+model Booking {
+  id          String   @id @default(cuid())
+  templeId    String
+  userId      String
+  ritualType  String
+  scheduledAt DateTime
+  isRemote    Boolean  @default(false)
+  status      String   @default("pending")
+  notes       String?
+  amount      Float?
+  createdAt   DateTime @default(now())
+  temple      Temple   @relation(fields: [templeId], references: [id])
+  user        User     @relation(fields: [userId], references: [id])
 }

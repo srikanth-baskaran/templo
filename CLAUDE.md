@@ -20,7 +20,7 @@ Temple discovery + family spiritual lineage tracking + eventually remote ritual 
 ## Stack (Final — Do Not Change Without Discussion)
 
 ```
-Next.js 14 App Router + TypeScript
+Next.js 16 App Router + TypeScript
 Tailwind CSS + shadcn/ui
 Prisma → Supabase (PostgreSQL)
 Supabase Auth + Supabase Storage
@@ -38,6 +38,25 @@ Python FastAPI ← Phase 2 only (AI microservice)
 - **Feature workflow:** Schema → `prisma migrate dev` → API route → UI component
 - **Do not use `next-pwa`** — use `@serwist/next`
 - **`SUPABASE_SERVICE_ROLE_KEY` is server-only** — never expose to the client
+
+## Testing Requirements
+
+- **No feature is done without tests** — at least 80% of core and important functionalities must be tested before declaring a feature complete
+- **Test files live in `__tests__/`** at the project root, mirroring the app structure
+- **Test before you ship** — after completing any functionality, write and run test cases covering the critical paths
+- **What to test:** API routes, database queries, utility functions, component rendering, auth flows
+- **Test stack:** Vitest + React Testing Library (install when first tests are written)
+- **Minimum coverage for a feature to be "done":**
+  - All API endpoints: request/response, error cases
+  - All database operations: CRUD, edge cases
+  - Key UI components: renders correctly, user interactions
+  - Auth-protected routes: authenticated vs unauthenticated behavior
+
+## Documentation & Integration Rules
+
+- **Always refer to the latest official documentation** for all packages and tools before writing integration code — do not rely on outdated patterns or assumptions
+- **Check package versions** — verify the installed version and read its corresponding docs, not docs for a different major version
+- **When a library API has changed**, adapt the code to the current API rather than forcing old patterns
 
 ## Developer Style
 
