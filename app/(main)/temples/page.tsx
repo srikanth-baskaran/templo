@@ -1,47 +1,50 @@
 import { prisma } from "@/lib/prisma";
-import Link from "next/link";
 import type { Metadata } from "next";
+import TemplesClient from "@/components/temples/TemplesClient";
 
 export const metadata: Metadata = {
   title: "Temples",
-  description: "Discover temples across Tamil Nadu — search by name, deity, or district.",
+  description:
+    "Discover temples across Tamil Nadu — search by name, deity, or district.",
 };
 
 export default async function TemplesPage() {
   const temples = await prisma.temple.findMany({
     orderBy: { name: "asc" },
-    take: 50,
+    take: 100,
+    select: {
+      id: true,
+      slug: true,
+      name: true,
+      deity: true,
+      district: true,
+      state: true,
+      isVerified: true,
+      description: true,
+    },
   });
 
   return (
-    <div className="px-4 py-8">
-      <div className="mx-auto max-w-5xl">
-        <h1 className="text-2xl font-bold sm:text-3xl">Discover Temples</h1>
-        <p className="mt-2 text-sm text-stone-600">
-          Browse temples across Tamil Nadu by name, deity, or district.
-        </p>
-
-        {temples.length === 0 ? (
-          <p className="mt-8 text-center text-stone-500">
-            No temples found. Run the seed script to populate data.
+    <div className="min-h-screen">
+      {/* Page header */}
+      <div className="border-b border-stone-100 bg-gradient-to-b from-amber-50/60 to-white px-4 py-12 sm:py-16">
+        <div className="mx-auto max-w-5xl">
+          <p className="text-xs font-semibold uppercase tracking-widest text-orange-500">
+            திருக்கோயில் &nbsp;·&nbsp; Temple Directory
           </p>
-        ) : (
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {temples.map((temple) => (
-              <Link
-                key={temple.id}
-                href={`/temples/${temple.slug}`}
-                className="rounded-lg border p-4 hover:border-orange-300 hover:shadow-sm transition-all"
-              >
-                <h2 className="font-semibold">{temple.name}</h2>
-                <p className="mt-1 text-sm text-stone-600">{temple.deity}</p>
-                <p className="mt-1 text-xs text-stone-400">
-                  {temple.district}, {temple.state}
-                </p>
-              </Link>
-            ))}
-          </div>
-        )}
+          <h1 className="mt-3 font-heading text-3xl font-bold text-stone-900 sm:text-4xl">
+            Discover Temples
+          </h1>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-stone-600">
+            Browse verified temples across Tamil Nadu. Search by name, deity,
+            district, or filter to find your ancestral temple.
+          </p>
+        </div>
+      </div>
+
+      {/* Search + Grid */}
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
+        <TemplesClient temples={temples} />
       </div>
     </div>
   );
