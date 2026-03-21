@@ -23,12 +23,24 @@ Templo becomes the default spiritual platform for South Indians — a combinatio
 
 | Layer | Technology |
 |---|---|
-| Frontend | Next.js 14 (App Router) + TypeScript |
-| Styling | Tailwind CSS + shadcn/ui |
-| ORM | Prisma |
-| Database + Auth + Storage | Supabase |
-| PWA | @serwist/next |
+| Frontend | Next.js 16 (App Router) + TypeScript |
+| Styling | Tailwind CSS v4 + shadcn/ui (Base Nova style) |
+| ORM | Prisma 7 (via `@prisma/adapter-pg`) |
+| Database + Auth + Storage | Supabase (PostgreSQL) |
+| PWA | `@serwist/next` |
 | Hosting | AWS Amplify |
+| Testing | Vitest + React Testing Library |
+
+### Fonts
+
+- **Geist Sans** — body text (`font-sans`)
+- **Geist Mono** — code (`font-mono`)
+- **Lora** — headings (`font-heading`) — serif for cultural warmth
+
+### Colors
+
+- `stone-*` for text and neutral backgrounds
+- `orange-*` / `amber-*` for brand, accents, and CTAs
 
 ---
 
@@ -39,6 +51,16 @@ See [`docs/SETUP.md`](docs/SETUP.md) for full local development setup instructio
 ```bash
 npm install
 npm run dev
+```
+
+### Environment Variables
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=       # server-only
+DATABASE_URL=                    # Supabase PostgreSQL
+NEXT_PUBLIC_APP_URL=
 ```
 
 ---
@@ -53,7 +75,6 @@ npm run dev
 | [`docs/DESIGN.md`](docs/DESIGN.md) | Design principles and naming conventions |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Phase roadmap and scope |
 | [`CLAUDE.md`](CLAUDE.md) | Instructions for Claude Code AI agent |
-| [`AGENTS.md`](AGENTS.md) | Instructions for other AI coding agents |
 
 ---
 
@@ -65,6 +86,27 @@ npm run dev
 - User profile with NRI support
 - Family + Kula Deivam linking
 - PWA — installable on Android and iOS
+
+## Roadmap
+
+| Phase | Focus |
+|---|---|
+| **Phase 1 (current)** | Temple discovery, family Kula Deivam linking, PWA, SSR SEO |
+| **Phase 2** | AI Kula Deivam matching, donations, Tamil language, push notifications |
+| **Phase 3** | Ritual booking, live streaming, visual family tree, community features |
+
+See [`docs/ROADMAP.md`](docs/ROADMAP.md) for full details.
+
+---
+
+## Testing
+
+```bash
+npm test           # single run
+npm run test:watch # watch mode
+```
+
+Tests live in `__tests__/` mirroring the app structure. All features require tests before being considered done.
 
 ---
 
